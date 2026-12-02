@@ -46,9 +46,40 @@
 | Qty | `Quantity` |
 | Location | `Reference` |
 
-## 소스에서 빌드
+## 다른 컴퓨터에서 개발 환경 준비
 
-필요한 것: Windows, [.NET SDK 8](https://dotnet.microsoft.com/download), (설치 파일을 만들 때만) [Inno Setup 6](https://jrsoftware.org/isinfo.php)
+새 PC에서 작업을 이어갈 때 설치할 것입니다. (Windows 10/11 x64, PowerShell 기준)
+
+| 도구 | 용도 | 필수 | 설치 명령 |
+|---|---|---|---|
+| Git | 소스 내려받기·커밋 | 필수 | `winget install --id Git.Git -e` |
+| .NET SDK 8 | 빌드·실행·테스트 | 필수 | `winget install --id Microsoft.DotNet.SDK.8 -e` |
+| Inno Setup 6 | 설치 파일(`Setup.exe`) 생성 | 설치 파일을 만들 때 | `winget install --id JRSoftware.InnoSetup -e` |
+| Microsoft Edge | 사용 설명서 PDF 생성 | 설명서를 만들 때 | Windows에 기본 포함 |
+| GitHub CLI | 로그인·저장소 작업 | 선택 | `winget install --id GitHub.cli -e` |
+
+```powershell
+# 1) 도구 설치 (설치 후 PowerShell 을 새로 엽니다)
+winget install --id Git.Git -e
+winget install --id Microsoft.DotNet.SDK.8 -e
+
+# 2) 소스 받기
+git clone https://github.com/sglee-dev/BOM2Excel.git
+cd BOM2Excel
+
+# 3) 확인
+dotnet --list-sdks                         # 8.x 가 보여야 합니다
+dotnet test tests\BOM2Excel.Tests          # 테스트 통과 확인
+dotnet run --project src\BOM2Excel.App     # 앱 실행
+```
+
+- NuGet 패키지(Avalonia, ClosedXML 등)는 첫 빌드 때 자동으로 내려받으므로 인터넷 연결이 필요합니다.
+- Visual Studio, Excel 은 필요 없습니다. 편집기는 VS Code, Rider, Visual Studio 중 아무거나 쓰면 됩니다.
+- 커밋 작성자 설정: `git config user.name "Sglee"`, `git config user.email "<GitHub noreply 이메일>"`
+- `samples\private\` (실제 BOM 데이터)와 `PLAN.md` 는 Git에 올리지 않으므로 새 PC에는 없습니다. 필요하면 따로 옮기세요.
+- 스크린샷 자동 캡처(`scripts\capture-screenshots.ps1`)는 화면을 실제로 조작하므로, 실행하는 동안 마우스를 만지지 마세요.
+
+## 소스에서 빌드
 
 ```powershell
 dotnet test tests\BOM2Excel.Tests          # 테스트
