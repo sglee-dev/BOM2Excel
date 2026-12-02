@@ -1,10 +1,6 @@
-// BOM2Excel 앱 아이콘 생성기 (후보 B): 보라→파랑 그라데이션 라운드 타일 + 흰색 Phosphor "swap" Duotone.
-// 사용: dotnet run --project tools\IconGen -- <출력.ico> [미리보기.png]
-// Phosphor Icons © Phosphor Icons, MIT License.
+// BOM2Excel 앱 아이콘 생성기 (후보 C): 보라→파랑 그라데이션 라운드 타일 + 문서(.BOM) → 표(엑셀) 그림.
+// 사용: dotnet run --project tools\IconGen -- <출력.ico> [로고.png]
 using SkiaSharp;
-
-const string SwapBg = "M216,48V152a8,8,0,0,1-8,8H168v48a8,8,0,0,1-8,8H48a8,8,0,0,1-8-8V104a8,8,0,0,1,8-8H88V48a8,8,0,0,1,8-8H208A8,8,0,0,1,216,48Z";
-const string SwapFg = "M224,48V152a16,16,0,0,1-16,16H99.31l10.35,10.34a8,8,0,0,1-11.32,11.32l-24-24a8,8,0,0,1,0-11.32l24-24a8,8,0,0,1,11.32,11.32L99.31,152H208V48H96v8a8,8,0,0,1-16,0V48A16,16,0,0,1,96,32H208A16,16,0,0,1,224,48ZM168,192a8,8,0,0,0-8,8v8H48V104H156.69l-10.35,10.34a8,8,0,0,0,11.32,11.32l24-24a8,8,0,0,0,0-11.32l-24-24a8,8,0,0,0-11.32,11.32L156.69,88H48a16,16,0,0,0-16,16V208a16,16,0,0,0,16,16H160a16,16,0,0,0,16-16v-8A8,8,0,0,0,168,192Z";
 
 if (args.Length < 1) { Console.Error.WriteLine("usage: IconGen <out.ico> [preview.png]"); return 1; }
 
@@ -47,14 +43,38 @@ static byte[] Render(int size)
         canvas.DrawRoundRect(new SKRect(0, 0, size, size), r, r, tile);
     }
 
-    // 아이콘은 타일의 약 62% 크기로 중앙 배치
-    float icon = size * 0.62f, scale = icon / 256f, off = (size - icon) / 2f;
-    canvas.Translate(off, off);
-    canvas.Scale(scale);
-    using (var bg = new SKPaint { IsAntialias = true, Color = new SKColor(255, 255, 255, 51) })   // 20%
-        canvas.DrawPath(SKPath.ParseSvgPathData(SwapBg), bg);
-    using (var fg = new SKPaint { IsAntialias = true, Color = SKColors.White })
-        canvas.DrawPath(SKPath.ParseSvgPathData(SwapFg), fg);
+    // 후보 C: 문서(.BOM) → 표(엑셀). 160 단위 좌표계로 그린다.
+    canvas.Scale(size / 160f);
+    var white = new SKPaint { IsAntialias = true, Color = SKColors.White };
+    var line = new SKPaint { IsAntialias = true, Color = SKColor.Parse("#B9B4FF") };
+    var lineStroke = new SKPaint { IsAntialias = true, Color = SKColor.Parse("#B9B4FF"), Style = SKPaintStyle.Stroke, StrokeWidth = 3 };
+    var head = new SKPaint { IsAntialias = true, Color = SKColor.Parse("#4C7DFF") };
+    var arrow = new SKPaint { IsAntialias = true, Color = SKColors.White, Style = SKPaintStyle.Stroke, StrokeWidth = 6, StrokeCap = SKStrokeCap.Round, StrokeJoin = SKStrokeJoin.Round };
+
+    // 문서
+    canvas.DrawRoundRect(new SKRect(22, 42, 66, 118), 7, 7, white);
+    canvas.DrawRoundRect(new SKRect(30, 56, 58, 61), 2.5f, 2.5f, line);
+    canvas.DrawRoundRect(new SKRect(30, 68, 58, 73), 2.5f, 2.5f, line);
+    canvas.DrawRoundRect(new SKRect(30, 80, 50, 85), 2.5f, 2.5f, line);
+
+    // 화살표
+    using (var path = new SKPath())
+    {
+        path.MoveTo(74, 80); path.LineTo(94, 80);
+        path.MoveTo(87, 72); path.LineTo(95, 80); path.LineTo(87, 88);
+        canvas.DrawPath(path, arrow);
+    }
+
+    // 표 (파란 머리글 + 격자)
+    var table = new SKRoundRect(new SKRect(102, 46, 144, 114), 7, 7);
+    canvas.DrawRoundRect(table, white);
+    canvas.Save();
+    canvas.ClipRoundRect(table, antialias: true);
+    canvas.DrawRect(new SKRect(102, 46, 144, 62), head);
+    canvas.DrawLine(102, 78, 144, 78, lineStroke);
+    canvas.DrawLine(102, 94, 144, 94, lineStroke);
+    canvas.DrawLine(123, 62, 123, 114, lineStroke);
+    canvas.Restore();
 
     using var img = SKImage.FromBitmap(bmp);
     return img.Encode(SKEncodedImageFormat.Png, 100).ToArray();

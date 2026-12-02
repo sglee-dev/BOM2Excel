@@ -14,6 +14,7 @@
   </ItemGroup>
   <ItemGroup>
     <AvaloniaResource Include="assets\app.ico" />
+    <AvaloniaResource Include="assets\logo.png" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\BOM2Excel.Core\BOM2Excel.Core.csproj" />

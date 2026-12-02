@@ -89,15 +89,16 @@ dotnet run --project src\BOM2Excel.App   # 앱 실행
 - 라이선스: MIT (© Phosphor Icons). 앱 "정보" 화면에 출처를 표기한다.
 
 ## 6-2. 앱 아이콘 (`app.ico`)
-- 디자인: 보라→파랑 그라데이션 라운드 타일 + 흰색 Phosphor `swap` Duotone (후보 B). 앱 내 로고(사이드바·정보 화면)도 같은 `swap` 아이콘.
+- 디자인: 보라→파랑 그라데이션 라운드 타일 + 문서(.BOM) → 표(엑셀) 그림 (후보 C, SkiaSharp 로 직접 그림). 앱 내 로고(사이드바·정보 화면)는 같은 그림의 `assets\logo.png` 를 사용한다.
 - 파일: `src\BOM2Excel.App\assets\app.ico` (16/24/32/48/64/128/256px). 다음 세 곳에서 사용한다.
   - exe 아이콘: `BOM2Excel.App.csproj` 의 `ApplicationIcon`
   - 창/작업표시줄: `MainWindow.axaml` 의 `Icon="avares://BOM2Excel/assets/app.ico"` (`AvaloniaResource` 로 포함)
   - 설치 파일: `BOM2Excel.iss` 의 `SetupIconFile`
 - 디자인을 바꾸려면 `tools\IconGen\Program.cs` 를 수정하고 다시 생성한다. (솔루션에는 포함되지 않는 별도 도구)
 ```powershell
-dotnet run --project tools\IconGen -- src\BOM2Excel.App\assets\app.ico
+dotnet run --project tools\IconGen -- src\BOM2Excel.App\assets\app.ico src\BOM2Excel.App\assets\logo.png
 ```
+- 설명서 표지용 `docs\manual\images\app-icon.png` 는 `logo.png` 를 복사해 쓴다.
 - 아이콘을 다시 만든 뒤에는 반드시 `scripts\make-installer.ps1` 로 다시 빌드한다. (Windows 아이콘 캐시 때문에 바탕화면/탐색기에서 예전 아이콘이 보이면 로그아웃 후 확인)
 
 ## 7. 사용자 데이터
