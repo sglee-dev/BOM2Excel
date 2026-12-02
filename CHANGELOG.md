@@ -3,6 +3,8 @@
 형식은 [Keep a Changelog](https://keepachangelog.com/ko/1.1.0/) 를 따르고, 버전은 [SemVer](https://semver.org/lang/ko/) 를 사용합니다.
 
 ## [Unreleased]
+### 변경
+- 창 제목 표시줄 아이콘과 겹치던 사이드바 상단 로고 제거
 
 ## [0.2.2] - 2026-12-02
 ### 변경

@@ -36,7 +36,7 @@ public class Cap {
 [Cap]::SetProcessDPIAware() | Out-Null
 
 # 클라이언트 영역 좌표 (창을 1100x760 으로 맞췄을 때, 캡처 이미지에서 보정한 값)
-$Nav = @{ Convert = @(59,142); Doc = @(59,262); Settings = @(59,582); About = @(59,687) }
+$Nav = @{ Convert = @(59,76); Doc = @(59,196); Settings = @(59,582); About = @(59,687) }
 $ConvertBtn = @(971,395)
 $Field = @{ Project=@(600,212); Title=@(600,272); Date=@(600,332); Author=@(600,392); Fab=@(600,452); Doc=@(600,512) }
 

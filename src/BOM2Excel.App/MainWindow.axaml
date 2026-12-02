@@ -31,9 +31,6 @@
         </StackPanel>
 
         <StackPanel Spacing="0">
-          <!-- 로고 -->
-          <Image Source="avares://BOM2Excel/assets/logo.png" Width="48" Height="48"
-                 HorizontalAlignment="Center" Margin="0,0,0,18"/>
           <Button x:Name="NavConvert" Classes="nav active">
             <StackPanel Spacing="4">
               <Border Classes="navicon"><local:PhIcon Classes="ico" Kind="swap"/></Border>
