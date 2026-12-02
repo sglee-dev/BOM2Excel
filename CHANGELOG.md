@@ -3,6 +3,8 @@
 형식은 [Keep a Changelog](https://keepachangelog.com/ko/1.1.0/) 를 따르고, 버전은 [SemVer](https://semver.org/lang/ko/) 를 사용합니다.
 
 ## [Unreleased]
+
+## [0.3.0] - 2026-12-02
 ### 추가
 - 업데이트 확인: 시작할 때 GitHub 최신 릴리스를 확인해 새 버전이 있으면 업데이트 창 표시, 내려받기(SHA-256 검증)와 자동 설치·재시작
 - 설정 > 업데이트: 현재 버전, 시작 시 자동 확인 켜기/끄기, 수동 확인
