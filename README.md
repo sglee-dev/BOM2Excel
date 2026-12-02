@@ -1,4 +1,8 @@
-# BOM2Excel
+<p align="center">
+  <img src="docs/manual/images/app-icon.png" alt="BOM2Excel" width="112">
+</p>
+
+<h1 align="center">BOM2Excel</h1>
 
 하드웨어 설계 도구가 내보낸 **`.BOM` 파일을 보기 좋은 엑셀(`.xlsx`) 문서로 변환**하는 Windows 전용 데스크톱 프로그램입니다.
 파일을 끌어다 놓기만 하면 됩니다. Microsoft Excel 이 설치되어 있지 않아도 동작합니다.
@@ -10,7 +14,12 @@
 - 라이트 / 다크 / 시스템 테마
 - 설치 없이 실행되는 단일 exe(.NET 런타임 포함) 및 Inno Setup 설치 파일
 
-> 화면 캡처는 `docs/images/` 에 추가해 이 위치에 넣으세요.
+<p align="center">
+  <img src="docs/manual/images/02-convert-done.png" alt="변환 화면 (라이트)" width="48%">
+  <img src="docs/manual/images/06-dark-convert-done.png" alt="변환 화면 (다크)" width="48%">
+</p>
+
+자세한 화면 설명은 [사용 설명서(PDF)](docs/BOM2Excel-사용설명서.pdf) 에 있습니다.
 
 ## 설치
 
