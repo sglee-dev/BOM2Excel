@@ -111,6 +111,23 @@ dotnet run --project tools\IconGen -- src\BOM2Excel.App\assets\app.ico
 - [ ] 라이트/다크 테마, 드래그&드롭, 설정 저장 확인
 - [ ] `artifacts\installer\BOM2Excel-Setup-<버전>.exe` 를 배포
 
+## 8-1. GitHub Actions 로 설치 파일 만들기
+워크플로: `.github/workflows/release.yml` (러너: `windows-latest`, 내부에서 `scripts\make-installer.ps1` 실행)
+
+| 동작 | 결과 |
+|---|---|
+| `main` 에 push / PR | 테스트 + 설치 파일 빌드. **Actions → 해당 실행 → Artifacts → BOM2Excel-Setup** 에서 받기 |
+| Actions 탭 → Build installer → **Run workflow** | 수동 빌드 (Artifacts 로 받기) |
+| `v<버전>` 태그 push | 위 빌드 + **GitHub Release** 자동 생성, 설치 파일 첨부 |
+
+릴리스 순서:
+```powershell
+# 1) Directory.Build.props 의 <Version> 올리고 CHANGELOG 갱신 후 커밋·push
+# 2) 같은 버전의 태그를 만들어 push (태그와 Version 이 다르면 실패)
+git tag v0.1.0
+git push origin v0.1.0
+```
+
 ## 9. 문제 해결
 | 증상 | 원인 / 해결 |
 |---|---|
