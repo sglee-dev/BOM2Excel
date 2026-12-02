@@ -91,6 +91,29 @@ dotnet run --project src\BOM2Excel.App     # 실행
 버전은 [`Directory.Build.props`](Directory.Build.props) 의 `<Version>` 한 곳에서 관리합니다.
 빌드·설치 파일·아이콘 규칙은 [docs/BUILD.md](docs/BUILD.md) 에 있습니다.
 
+## 정식 릴리스 만들기 (GitHub Actions)
+
+설치 파일은 GitHub 에서 자동으로 만들어집니다. 내 PC에 Inno Setup 이 없어도 됩니다.
+
+1. [`Directory.Build.props`](Directory.Build.props) 의 `<Version>` 을 올리고 [`CHANGELOG.md`](CHANGELOG.md) 를 갱신합니다.
+2. 커밋하고 `main` 에 push 합니다.
+   ```powershell
+   git add -A
+   git commit -m "Release 0.2.0"
+   git push
+   ```
+3. 같은 버전의 태그(`v` + 버전)를 만들어 push 합니다. 태그와 `Version` 이 다르면 빌드가 실패합니다.
+   ```powershell
+   git tag v0.2.0
+   git push origin v0.2.0
+   ```
+4. 저장소의 **Actions** 탭에서 *Build installer* 실행이 끝나기를 기다립니다. (약 2~3분)
+5. **Releases** 에 `v0.2.0` 이 생기고, `BOM2Excel-Setup-0.2.0.exe` 가 첨부됩니다. 필요하면 릴리스 노트를 수정합니다.
+
+- 태그 없이 `main` 에 push 하거나 Actions 탭의 **Run workflow** 를 누르면 릴리스 없이 설치 파일만 만들어지며, 실행 결과의 **Artifacts → BOM2Excel-Setup** 에서 받을 수 있습니다.
+- 잘못 올린 태그는 `git tag -d v0.2.0` 과 `git push origin :refs/tags/v0.2.0` 으로 지우고, Releases 에서 해당 릴리스도 삭제한 뒤 다시 만듭니다.
+- 자세한 규칙은 [docs/BUILD.md](docs/BUILD.md) 의 8-1 절에 있습니다.
+
 ## 프로젝트 구조
 
 ```
