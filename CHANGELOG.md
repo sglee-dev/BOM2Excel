@@ -4,6 +4,11 @@
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-02
+### 변경
+- GitHub Actions 워크플로의 액션을 Node 24 기반 버전으로 올림 (Node.js 20 폐기 경고 제거)
+- 릴리스 노트를 CHANGELOG 의 해당 버전 항목에서 자동으로 만들도록 개선
+
 ## [0.2.0] - 2026-12-02
 ### 추가
 - GitHub Actions 로 설치 파일 빌드 및 GitHub Release 자동 생성 (`v*` 태그)
