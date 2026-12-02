@@ -3,6 +3,8 @@
 형식은 [Keep a Changelog](https://keepachangelog.com/ko/1.1.0/) 를 따르고, 버전은 [SemVer](https://semver.org/lang/ko/) 를 사용합니다.
 
 ## [Unreleased]
+
+## [0.2.2] - 2026-12-02
 ### 변경
 - 앱 아이콘을 문서(.BOM) → 표(엑셀) 모양으로 교체 (앱 내 로고도 동일하게 변경)
 - 라이트/다크 전환 아이콘을 상단 바에서 설정 화면(테마 줄)으로 이동
