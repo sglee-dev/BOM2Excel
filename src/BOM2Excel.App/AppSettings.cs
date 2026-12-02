@@ -12,6 +12,10 @@ public sealed class AppSettings
     public bool OpenFolderAfterConvert { get; set; } = true;
     public bool Renumber { get; set; } = false;
     public string SectionLabel { get; set; } = "SMD, DIP";
+    /// <summary>시작할 때 GitHub 에서 새 버전이 있는지 확인한다.</summary>
+    public bool AutoCheckUpdates { get; set; } = true;
+    /// <summary>"이 버전 건너뛰기"를 누른 릴리스 태그. 시작 시 자동 확인에서 이 버전은 알리지 않는다.</summary>
+    public string SkippedVersion { get; set; } = "";
 
     private static string FilePath => Path.Combine(
         Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "BOM2Excel", "settings.json");

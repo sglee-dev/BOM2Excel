@@ -1,5 +1,6 @@
 using System.Collections.ObjectModel;
 using System.Diagnostics;
+using System.Net.Http;
 using System.Reflection;
 using Avalonia;
 using Avalonia.Controls;
@@ -11,6 +12,7 @@ using Avalonia.Styling;
 using BOM2Excel.Core.Export;
 using BOM2Excel.Core.Models;
 using BOM2Excel.Core.Parsers;
+using BOM2Excel.Core.Update;
 
 namespace BOM2Excel.App;
 
@@ -20,6 +22,10 @@ public partial class MainWindow : Window
     private readonly AppSettings _settings = AppSettings.Load();
     private readonly Dictionary<Button, (Control Page, string Title)> _nav = new();
     private bool _loading = true;
+    private static readonly HttpClient Http = UpdateChecker.CreateClient();
+    private readonly Version _currentVersion = new(0, 0, 0);
+    private ReleaseInfo? _update;
+    private bool _updateBusy;
 
     public MainWindow() : this(Array.Empty<string>()) { }
 
@@ -55,7 +61,15 @@ public partial class MainWindow : Window
 
         var ver = typeof(MainWindow).Assembly.GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion ?? "0.0.0";
         VersionText.Text = "버전 " + ver.Split('+')[0];
+        CurrentVersionText.Text = ver.Split('+')[0];
+        UpdateChecker.TryParseVersion(ver, out _currentVersion);
+        UpdateBadge.Click += (_, _) => Navigate(NavSettings);
+        CheckUpdateButton.Click += async (_, _) => await CheckForUpdateAsync(silent: false);
+        InstallUpdateButton.Click += async (_, _) => { if (_update != null) await ShowUpdateWindowAsync(_update, offerSkip: false); };
         _loading = false;
+
+        // 창이 화면에 뜬 뒤에 확인해야 업데이트 창을 이 창 위에 띄울 수 있다.
+        if (_settings.AutoCheckUpdates) Opened += (_, _) => _ = CheckForUpdateAsync(silent: true);
 
         var existing = startupFiles.Where(File.Exists).ToList();
         if (existing.Count > 0) AddFiles(existing.Select(f => System.IO.Path.GetFullPath(f)));
@@ -104,6 +118,7 @@ public partial class MainWindow : Window
         OpenAfterCheck.IsChecked = _settings.OpenFolderAfterConvert;
         RenumberCheck.IsChecked = _settings.Renumber;
         SectionBox.Text = _settings.SectionLabel;
+        AutoUpdateCheck.IsChecked = _settings.AutoCheckUpdates;
         SettingsPathText.Text = "설정 파일: " + Path.Combine(
             Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "BOM2Excel", "settings.json");
         UpdateOutputUi();
@@ -121,6 +136,7 @@ public partial class MainWindow : Window
         OutputCustom.IsCheckedChanged += (_, _) => OnOutputModeChanged();
         OpenAfterCheck.IsCheckedChanged += (_, _) => { _settings.OpenFolderAfterConvert = OpenAfterCheck.IsChecked == true; SaveSettings(); };
         RenumberCheck.IsCheckedChanged += (_, _) => { _settings.Renumber = RenumberCheck.IsChecked == true; SaveSettings(); };
+        AutoUpdateCheck.IsCheckedChanged += (_, _) => { _settings.AutoCheckUpdates = AutoUpdateCheck.IsChecked == true; SaveSettings(); };
         SectionBox.LostFocus += (_, _) => { _settings.SectionLabel = SectionBox.Text ?? ""; SaveSettings(); };
         BrowseFolderButton.Click += async (_, _) => await BrowseFolderAsync();
     }
@@ -151,6 +167,54 @@ public partial class MainWindow : Window
         SaveSettings();
     }
 
+    // ---------- 업데이트 ----------
+    /// <param name="silent">true 면 시작 시 자동 확인: 새 버전이 있을 때만 창을 띄우고, 오류는 조용히 무시한다.</param>
+    private async Task CheckForUpdateAsync(bool silent)
+    {
+        if (_updateBusy) return;
+        _updateBusy = true;
+        CheckUpdateButton.IsEnabled = false;
+        if (!silent) UpdateStatus.Text = "확인하는 중…";
+        ReleaseInfo? found = null;
+        try
+        {
+            var rel = await UpdateChecker.FetchLatestAsync(Http);
+            if (rel != null && UpdateChecker.IsNewer(rel.Version, _currentVersion))
+            {
+                found = rel;
+                _update = rel;
+                UpdateBadge.Content = $"새 버전 {rel.Tag}";
+                UpdateBadge.IsVisible = true;
+                UpdateStatus.Text = $"새 버전 {rel.Tag} 이(가) 있습니다. (현재 {_currentVersion.ToString(3)})";
+                InstallUpdateButton.Content = "업데이트 창 열기";
+                InstallUpdateButton.IsVisible = true;
+            }
+            else if (!silent)
+            {
+                UpdateStatus.Text = "최신 버전을 사용 중입니다.";
+            }
+        }
+        catch (Exception ex)
+        {
+            if (!silent) UpdateStatus.Text = "업데이트를 확인하지 못했습니다. 인터넷 연결을 확인해 주세요. (" + ex.Message + ")";
+        }
+        finally
+        {
+            _updateBusy = false;
+            CheckUpdateButton.IsEnabled = true;
+        }
+
+        // 자동 확인에서는 '건너뛴 버전'이면 창을 띄우지 않는다. (상단의 '새 버전' 버튼은 계속 보인다)
+        if (found != null && !(silent && found.Tag == _settings.SkippedVersion))
+            await ShowUpdateWindowAsync(found, offerSkip: silent);
+    }
+
+    private async Task ShowUpdateWindowAsync(ReleaseInfo rel, bool offerSkip)
+    {
+        var w = new UpdateWindow(rel, _currentVersion, Http, offerSkip);
+        await w.ShowDialog(this);
+        if (w.Skipped) { _settings.SkippedVersion = rel.Tag; SaveSettings(); }
+    }
     // ---------- 파일 추가 ----------
     private void OnDragOver(object? sender, DragEventArgs e) =>
         e.DragEffects = e.Data.Contains(DataFormats.Files) ? DragDropEffects.Copy : DragDropEffects.None;

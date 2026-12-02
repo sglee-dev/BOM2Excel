@@ -55,6 +55,8 @@
               BorderBrush="{DynamicResource BorderSoftBrush}" BorderThickness="0,0,0,1">
         <Grid ColumnDefinitions="*,Auto" Margin="28,0,16,0">
           <TextBlock x:Name="PageTitle" Classes="h1" Text="BOM 변환" VerticalAlignment="Center"/>
+          <Button Grid.Column="1" x:Name="UpdateBadge" Classes="primary" IsVisible="False" VerticalAlignment="Center"
+                  ToolTip.Tip="설정에서 업데이트"/>
         </Grid>
       </Border>
 
@@ -191,6 +193,22 @@
                   <TextBox Grid.Column="1" x:Name="SectionBox" MaxWidth="260" HorizontalAlignment="Left"/>
                 </Grid>
                 <CheckBox x:Name="RenumberCheck" Content="No를 1부터 다시 매기기 (끄면 .BOM의 Item 번호 사용)"/>
+              </StackPanel>
+            </Border>
+
+            <Border Classes="card">
+              <StackPanel Spacing="10">
+                <TextBlock Classes="h2" Text="업데이트"/>
+                <Grid ColumnDefinitions="180,*">
+                  <TextBlock Text="현재 버전" VerticalAlignment="Center"/>
+                  <TextBlock Grid.Column="1" x:Name="CurrentVersionText" VerticalAlignment="Center"/>
+                </Grid>
+                <CheckBox x:Name="AutoUpdateCheck" Content="시작할 때 새 버전 자동 확인"/>
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                  <Button x:Name="CheckUpdateButton" Classes="ghost" Content="업데이트 확인"/>
+                  <Button x:Name="InstallUpdateButton" Classes="primary" IsVisible="False" Content="다운로드 및 설치"/>
+                </StackPanel>
+                <TextBlock x:Name="UpdateStatus" Classes="muted" TextWrapping="Wrap"/>
               </StackPanel>
             </Border>
 
