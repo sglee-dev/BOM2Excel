@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>BOM2Excel 사용 설명서</title>
+<link rel="stylesheet" href="manual.css">
+</head>
+<body>
+
+<!-- ============ 표지 ============ -->
+<section class="page cover">
+  <div class="in">
+    <img class="logo" src="images/app-icon.png" alt="">
+    <div class="eyebrow">USER GUIDE</div>
+    <h1>BOM2Excel<br>사용 설명서</h1>
+    <div class="lead">.BOM 파일을 끌어다 놓기만 하면<br>보기 좋은 엑셀 문서가 만들어집니다.</div>
+  </div>
+  <div class="hero"><img src="images/02-convert-done.png" alt=""></div>
+  <div class="meta">
+    <div><b>버전 0.1.0</b><span>앱 버전</span></div>
+    <div><b>Windows 10 · 11</b><span>지원 운영체제 (64비트)</span></div>
+    <div><b>2026년 12월</b><span>문서 작성</span></div>
+  </div>
+</section>
+
+<!-- ============ 차례 ============ -->
+<section class="page">
+  <h1 class="toc-title">차례</h1>
+  <div class="toc-row"><div class="no">01</div><div><div class="t">시작하기</div><div class="d">무엇을 하는 앱인지, 설치와 첫 변환</div></div><div class="pg">3</div></div>
+  <div class="toc-row"><div class="no">02</div><div><div class="t">화면 둘러보기</div><div class="d">사이드바, 상단 바, 드롭존</div></div><div class="pg">4</div></div>
+  <div class="toc-row"><div class="no">03</div><div><div class="t">파일 변환하기</div><div class="d">파일 추가, 변환, 저장 위치, 여러 파일 한 번에</div></div><div class="pg">5</div></div>
+  <div class="toc-row"><div class="no">04</div><div><div class="t">문서정보 입력</div><div class="d">엑셀 상단에 들어갈 프로젝트명, 일자, 리비전</div></div><div class="pg">7</div></div>
+  <div class="toc-row"><div class="no">05</div><div><div class="t">.BOM 파일 형식</div><div class="d">읽을 수 있는 파일의 모양과 규칙</div></div><div class="pg">8</div></div>
+  <div class="toc-row"><div class="no">06</div><div><div class="t">엑셀 결과 보기</div><div class="d">열 구성, 미삽(NC) 강조, Location 줄바꿈</div></div><div class="pg">9</div></div>
+  <div class="toc-row"><div class="no">07</div><div><div class="t">설정</div><div class="d">테마, 저장 위치, 섹션 라벨, 번호 다시 매기기</div></div><div class="pg">10</div></div>
+  <div class="toc-row"><div class="no">08</div><div><div class="t">테마와 프로그램 정보</div><div class="d">라이트·다크 전환, 버전 확인, 제거</div></div><div class="pg">11</div></div>
+  <div class="toc-row"><div class="no">09</div><div><div class="t">문제 해결과 자주 묻는 질문</div><div class="d">오류 메시지, 한글 깨짐, 파일이 안 열릴 때 등</div></div><div class="pg">12</div></div>
+  <div class="toc-row"><div class="no">10</div><div><div class="t">부록</div><div class="d">파일·폴더 위치, 용어, 라이선스</div></div><div class="pg">13</div></div>
+
+  <div class="readbox">
+    <b class="h">이 설명서 읽는 법</b>
+    <ul>
+      <li>앱 화면에 보이는 단추·메뉴 이름은 <span class="ui">엑셀로 변환</span>처럼 표시합니다.</li>
+      <li>그림 위의 <span style="color:#ec4a86;font-weight:800">분홍 번호</span>는 그림 아래 설명의 같은 번호와 짝입니다.</li>
+      <li>그림은 Windows 11에서 찍은 화면이며, 예시의 부품·프로젝트 이름은 실제가 아닌 견본입니다.</li>
+      <li>예제 파일은 설치 폴더가 아니라 소스 저장소의 <code>samples/example.BOM</code> 에 있습니다.</li>
+    </ul>
+  </div>
+  <div class="foot"><span></span><span class="n">2</span><span>BOM2Excel 사용 설명서</span></div>
+</section>
+
+<!-- ============ 01 시작하기 ============ -->
+<section class="page">
+  <div class="chead"><div class="tile">01</div><div><h2>시작하기</h2><div class="sub">BOM2Excel이 하는 일과 설치 방법</div></div></div>
+  <p><b>BOM2Excel</b>은 하드웨어(PCB) 설계 도구가 내보낸 <b>.BOM 파일을 엑셀(.xlsx)로 바꿔 주는</b> 작은 프로그램입니다. 파일을 창에 끌어다 놓고 <span class="ui">엑셀로 변환</span>만 누르면, 부품 번호·수량·위치가 정리된 표가 만들어집니다. Microsoft Excel이 설치되어 있지 않아도 변환할 수 있습니다.</p>
+
+  <div class="cards">
+    <div class="card"><div class="ct"><span class="ic" style="background:#8b5cf6">⇄</span>끌어다 놓아 변환</div><p>.BOM 파일을 드롭존에 놓으면 목록에 담기고, 한 번의 클릭으로 엑셀 파일이 만들어집니다.</p></div>
+    <div class="card"><div class="ct"><span class="ic" style="background:#3b82f6">≡</span>여러 파일 한 번에</div><p>파일 여러 개를 한꺼번에 놓아 일괄 변환합니다. 파일마다 성공·실패가 따로 표시됩니다.</p></div>
+    <div class="card"><div class="ct"><span class="ic" style="background:#e5b700;color:#4a3b00">N</span>미삽(NC) 강조</div><p>부품 이름에 NC가 붙은 행은 노란색으로 칠하고, 표 아래에 안내 문구를 넣습니다.</p></div>
+    <div class="card"><div class="ct"><span class="ic" style="background:#10b981">↵</span>Location 줄바꿈</div><p>R1, R2, R3 … 처럼 긴 위치(Reference) 목록은 콤마 기준으로 보기 좋게 줄바꿈합니다.</p></div>
+    <div class="card"><div class="ct"><span class="ic" style="background:#ec4899">i</span>문서정보 넣기</div><p>프로젝트명, 작성일자, 작성인, 리비전을 엑셀 맨 위에 넣을 수 있습니다.</p></div>
+    <div class="card"><div class="ct"><span class="ic" style="background:#334155">◐</span>라이트 · 다크</div><p>밝은 화면과 어두운 화면 중에서 고르거나, Windows 설정을 따라가게 할 수 있습니다.</p></div>
+  </div>
+
+  <h3>시스템 요구 사항</h3>
+  <table>
+    <thead><tr><th style="width:26%">항목</th><th>내용</th></tr></thead>
+    <tbody>
+      <tr><td class="k">운영체제</td><td>Windows 10 / 11 (64비트, x64)</td></tr>
+      <tr><td class="k">미리 설치할 것</td><td>없음 — .NET 런타임이 프로그램에 포함되어 있습니다. Excel도 필요 없습니다.</td></tr>
+      <tr><td class="k">디스크 공간</td><td>약 100 MB</td></tr>
+    </tbody>
+  </table>
+
+  <h3>설치</h3>
+  <table>
+    <thead><tr><th style="width:26%">항목</th><th>내용</th></tr></thead>
+    <tbody>
+      <tr><td class="k">받을 파일</td><td><code>BOM2Excel-Setup-&lt;버전&gt;.exe</code> (프로젝트의 Releases 페이지)</td></tr>
+      <tr><td class="k">설치 방법</td><td>내려받은 파일을 실행하고 안내를 따릅니다. 관리자 권한은 필요 없습니다.</td></tr>
+      <tr><td class="k">설치 위치</td><td><code>%LOCALAPPDATA%\Programs\BOM2Excel</code> (현재 사용자 전용)</td></tr>
+      <tr><td class="k">바로가기</td><td>시작 메뉴에 만들어집니다. 바탕 화면 아이콘은 설치 중 선택 사항입니다.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>3단계로 첫 변환</h3>
+  <ol class="steps">
+    <li>BOM2Excel을 실행하고, <span class="ui">변환</span> 화면의 점선 영역에 <b>.BOM 파일</b>을 끌어다 놓습니다.</li>
+    <li>목록에 파일이 나타나면 오른쪽 위의 <span class="ui">엑셀로 변환</span>을 누릅니다.</li>
+    <li>상태가 <span class="tag green">완료 · N행</span>으로 바뀌면 끝입니다. 같은 폴더에 같은 이름의 <code>.xlsx</code>가 만들어집니다.</li>
+  </ol>
+  <div class="foot"><span></span><span class="n">3</span><span>BOM2Excel 사용 설명서</span></div>
+</section>
+
+<!-- ============ 02 화면 둘러보기 ============ -->
+<section class="page">
+  <div class="chead"><div class="tile">02</div><div><h2>화면 둘러보기</h2><div class="sub">왼쪽 사이드바로 화면을 고르고, 오른쪽에서 작업합니다</div></div></div>
+  <figure>
+    <div class="shot" style="width:88%;margin:0 auto">
+      <img src="images/01-convert-empty.png" alt="">
+      <span class="pin" style="left:9.7%;top:30.7%">1</span>
+      <span class="pin" style="left:30.5%;top:5.6%">2</span>
+      <span class="pin" style="left:92.4%;top:5.6%">3</span>
+      <span class="pin" style="left:17.1%;top:17.3%">4</span>
+      <span class="pin" style="left:12.9%;top:52.8%">5</span>
+      <span class="pin" style="left:17.1%;top:61.6%">6</span>
+      <span class="pin" style="left:9.7%;top:85.3%">7</span>
+    </div>
+    <figcaption>그림 2-1. 변환 화면 (파일을 추가하기 전)</figcaption>
+  </figure>
+  <div class="legend">
+    <div><span class="pn">1</span><span><b>사이드바</b> — 위쪽 로고 아래에 <span class="ui">변환</span>, <span class="ui">문서정보</span></span></div>
+    <div><span class="pn">2</span><span><b>상단 바</b> — 지금 보고 있는 화면의 이름</span></div>
+    <div><span class="pn">3</span><span><b>테마 전환</b> — 달 모양을 누르면 다크, 해 모양을 누르면 라이트</span></div>
+    <div><span class="pn">4</span><span><b>드롭존</b> — .BOM 파일을 끌어다 놓는 곳</span></div>
+    <div><span class="pn">5</span><span><b>버튼 줄</b> — <span class="ui">파일 선택…</span>, <span class="ui">목록 지우기</span>, <span class="ui">엑셀로 변환</span></span></div>
+    <div><span class="pn">6</span><span><b>파일 목록</b> — 변환할 파일과 진행 상태</span></div>
+    <div><span class="pn">7</span><span><b>설정 · 정보</b> — 사이드바 맨 아래</span></div>
+  </div>
+
+  <h3>메뉴 한눈에 보기</h3>
+  <table>
+    <thead><tr><th style="width:17%">메뉴</th><th>하는 일</th><th style="width:25%">위치</th></tr></thead>
+    <tbody>
+      <tr><td class="k">변환</td><td>파일을 추가하고 엑셀로 변환합니다. 프로그램을 켜면 처음 보이는 화면입니다.</td><td>사이드바 위쪽</td></tr>
+      <tr><td class="k">문서정보</td><td>엑셀 상단에 들어갈 프로젝트명, 작성일자, 작성인, 리비전을 입력합니다.</td><td>사이드바 위쪽</td></tr>
+      <tr><td class="k">설정</td><td>테마, 저장 위치, 섹션 라벨, 번호 다시 매기기를 정합니다.</td><td>사이드바 아래쪽</td></tr>
+      <tr><td class="k">정보</td><td>버전, 사용 방법 요약, 설정 파일 위치를 보여 줍니다.</td><td>사이드바 아래쪽</td></tr>
+      <tr><td class="k">테마 전환</td><td>라이트와 다크를 바로 바꿉니다. 고른 값은 설정에 저장됩니다.</td><td>상단 바 오른쪽 끝</td></tr>
+    </tbody>
+  </table>
+  <div class="foot"><span></span><span class="n">4</span><span>BOM2Excel 사용 설명서</span></div>
+</section>
+
+<!-- ============ 03 파일 변환하기 (1) ============ -->
+<section class="page">
+  <div class="chead"><div class="tile">03</div><div><h2>파일 변환하기</h2><div class="sub">파일을 담고, 변환하고, 결과를 확인합니다</div></div></div>
+
+  <h3>파일 추가하기</h3>
+  <p>변환할 파일은 세 가지 방법으로 목록에 담을 수 있습니다. 같은 파일을 두 번 담아도 목록에는 한 번만 나타납니다.</p>
+  <table>
+    <thead><tr><th style="width:22%">방법</th><th>설명</th></tr></thead>
+    <tbody>
+      <tr><td class="k">끌어다 놓기</td><td>탐색기에서 .BOM 파일을 드롭존(점선 영역)에 놓습니다. 여러 파일을 한 번에 선택해 놓을 수 있습니다. 파일을 올리면 드롭존이 보라색으로 강조됩니다.</td></tr>
+      <tr><td class="k">파일 선택…</td><td>버튼을 눌러 대화상자에서 고릅니다. 기본 필터는 <code>*.bom</code>, <code>*.txt</code>, <code>*.tsv</code> 이고, <b>모든 파일</b>로 바꿀 수도 있습니다.</td></tr>
+      <tr><td class="k">아이콘에 놓기</td><td>파일을 BOM2Excel 아이콘(바로가기)에 끌어다 놓거나 <code>BOM2Excel.exe 파일1 파일2</code> 처럼 실행하면, 그 파일들이 목록에 담긴 채로 시작합니다.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>변환하기</h3>
+  <figure>
+    <div class="shot" style="width:76%;margin:0 auto">
+      <img src="images/02-convert-done.png" alt="">
+      <span class="pin" style="left:12.4%;top:65.3%">1</span>
+      <span class="pin" style="left:78.4%;top:65.3%">2</span>
+      <span class="pin" style="left:95.4%;top:59.4%">3</span>
+      <span class="pin" style="left:9.5%;top:76.3%">4</span>
+    </div>
+    <figcaption>그림 3-1. 변환을 마친 화면</figcaption>
+  </figure>
+  <div class="legend">
+    <div><span class="pn">1</span><span><b>파일 이름과 폴더</b> — 변환할 원본 파일</span></div>
+    <div><span class="pn">2</span><span><b>상태</b> — <span class="tag green">완료 · 11행</span> 처럼 변환된 행 수 표시</span></div>
+    <div><span class="pn">3</span><span><b>제거(×)</b> — 이 파일만 목록에서 뺍니다</span></div>
+    <div><span class="pn">4</span><span><b>결과 메시지</b> — 만들어진 파일의 전체 경로</span></div>
+  </div>
+
+  <ol class="steps">
+    <li>파일을 목록에 담습니다. 필요하면 <span class="ui">문서정보</span>에서 프로젝트명 등을 입력합니다 (7쪽).</li>
+    <li><span class="ui">엑셀로 변환</span>을 누릅니다. 목록의 <b>모든 파일</b>이 차례로 변환됩니다.</li>
+    <li>각 파일의 상태가 <span class="tag green">완료</span> 또는 <span class="tag red">실패</span>로 바뀝니다. 마지막 줄에 결과 요약이 나옵니다.</li>
+    <li>설정에서 <span class="ui">변환 후 결과 파일 위치 열기</span>가 켜져 있으면 탐색기가 열리며 <b>마지막으로 만든 파일</b>이 선택됩니다.</li>
+  </ol>
+  <div class="foot"><span></span><span class="n">5</span><span>BOM2Excel 사용 설명서</span></div>
+</section>
+
+<!-- ============ 03 파일 변환하기 (2) ============ -->
+<section class="page">
+  <h3 style="margin-top:0">변환 상태 표시</h3>
+  <table>
+    <thead><tr><th style="width:22%">표시</th><th>뜻</th></tr></thead>
+    <tbody>
+      <tr><td><span class="tag gray">대기</span></td><td>목록에 담겼지만 아직 변환하지 않았습니다.</td></tr>
+      <tr><td><span class="tag green">완료 · N행</span></td><td>변환 성공. N은 엑셀 표에 들어간 행(부품 줄) 수입니다.</td></tr>
+      <tr><td><span class="tag red">실패</span></td><td>변환하지 못했습니다. 이유는 화면 아래 메시지에 나옵니다. (12쪽 참고)</td></tr>
+    </tbody>
+  </table>
+
+  <h3>저장 위치와 파일 이름</h3>
+  <table>
+    <thead><tr><th style="width:22%">항목</th><th>동작</th></tr></thead>
+    <tbody>
+      <tr><td class="k">파일 이름</td><td>원본 이름에서 확장자만 <code>.xlsx</code>로 바뀝니다. 예) <code>example.BOM</code> → <code>example.xlsx</code></td></tr>
+      <tr><td class="k">기본 위치</td><td>원본 파일과 <b>같은 폴더</b>입니다.</td></tr>
+      <tr><td class="k">폴더 지정</td><td>설정에서 <span class="ui">지정한 폴더</span>를 고르면 그 폴더에 저장합니다. 지정한 폴더가 사라졌다면 원본과 같은 폴더에 저장합니다.</td></tr>
+      <tr><td class="k">같은 이름이 있을 때</td><td>묻지 않고 <b>덮어씁니다.</b> 이전 결과를 남기려면 미리 이름을 바꿔 두세요.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="note warn"><b class="h">엑셀에서 열려 있는 파일은 덮어쓸 수 없습니다</b>
+  같은 이름의 <code>.xlsx</code>가 Excel에서 열려 있으면 해당 파일은 <span class="tag red">실패</span>로 표시됩니다. Excel에서 파일을 닫고 <span class="ui">엑셀로 변환</span>을 다시 누르세요.</div>
+
+  <h3>여러 파일을 한 번에 변환할 때</h3>
+  <ul>
+    <li>목록의 파일이 <b>각각 별도의 엑셀 파일</b>로 만들어집니다. 하나가 실패해도 나머지는 계속 변환됩니다.</li>
+    <li>엑셀 안의 프로젝트명은 <b>각 파일의 이름</b>이 사용됩니다. <span class="ui">문서정보</span>의 프로젝트명은 파일이 <b>1개일 때만</b> 적용됩니다.</li>
+    <li>작성일자·작성인·리비전은 모든 파일에 똑같이 들어갑니다. 작성일자를 비워 두면 파일마다 그 파일 안의 날짜를 씁니다.</li>
+    <li>변환이 끝난 뒤에 파일을 더 추가하고 다시 변환하면, <b>이미 변환한 파일도 다시</b> 변환됩니다. 필요 없는 파일은 ×로 빼 두세요.</li>
+  </ul>
+
+  <h3>목록 정리</h3>
+  <table>
+    <thead><tr><th style="width:22%">조작</th><th>결과</th></tr></thead>
+    <tbody>
+      <tr><td class="k">파일 오른쪽의 ×</td><td>그 파일 하나를 목록에서 뺍니다. 디스크의 파일은 지워지지 않습니다.</td></tr>
+      <tr><td class="k">목록 지우기</td><td>목록을 모두 비웁니다. 이미 만들어진 엑셀 파일은 그대로 남습니다.</td></tr>
+    </tbody>
+  </table>
+  <div class="note tip"><b class="h">팁</b> <span class="ui">문서정보</span>의 프로젝트명 칸은 자동으로 채워지지 않습니다. 비워 두면 변환할 때 <b>각 파일의 이름</b>이 쓰입니다.</div>
+  <div class="foot"><span></span><span class="n">6</span><span>BOM2Excel 사용 설명서</span></div>
+</section>
+
+<!-- ============ 04 문서정보 ============ -->
+<section class="page">
+  <div class="chead"><div class="tile">04</div><div><h2>문서정보 입력</h2><div class="sub">엑셀 맨 위의 정보 블록에 들어갈 내용</div></div></div>
+  <p>엑셀 첫 여섯 줄에는 프로젝트와 문서의 정보가 들어갑니다. 여기서 입력한 값이 그대로 들어가며, <b>모두 비워 두어도 변환됩니다.</b> 비운 항목은 해당 줄이 빈칸으로 출력됩니다.</p>
+  <figure>
+    <div class="shot" style="width:80%;margin:0 auto">
+      <img src="images/03-docinfo-filled.png" alt="">
+      <span class="pin" style="left:36.2%;top:28.3%">1</span>
+      <span class="pin" style="left:36.2%;top:36.3%">2</span>
+      <span class="pin" style="left:36.2%;top:44.3%">3</span>
+      <span class="pin" style="left:36.2%;top:52.3%">4</span>
+      <span class="pin" style="left:36.2%;top:60.3%">5</span>
+      <span class="pin" style="left:36.2%;top:68.3%">6</span>
+    </div>
+    <figcaption>그림 4-1. 문서정보 화면 (예시 값 입력)</figcaption>
+  </figure>
+  <table>
+    <thead><tr><th style="width:9%">번호</th><th style="width:24%">항목</th><th>엑셀에서의 모습</th><th style="width:27%">비워 두면</th></tr></thead>
+    <tbody>
+      <tr><td class="k">1</td><td class="k">PROJECT NAME</td><td>첫 줄 <code>PROJECT NAME : …</code> 과 시트 이름(<code>…_BOM</code>)</td><td>파일 이름을 사용</td></tr>
+      <tr><td class="k">2</td><td class="k">문서제목</td><td><code>문서제목 …</code></td><td>빈칸</td></tr>
+      <tr><td class="k">3</td><td class="k">작성일자</td><td><code>작성일자 …</code> — 형식은 자유 (예: 2024-03-05)</td><td>.BOM 안의 날짜를 <code>yyyy-MM-dd</code>로 사용, 없으면 빈칸</td></tr>
+      <tr><td class="k">4</td><td class="k">작성인</td><td><code>작성인 …</code></td><td>빈칸</td></tr>
+      <tr><td class="k">5</td><td class="k">BOARD FAB REVISION</td><td><code>BOARD FAB REVISION …</code></td><td>빈칸</td></tr>
+      <tr><td class="k">6</td><td class="k">DOCUMENT REVISION</td><td><code>DOCUMENT REVISION …</code></td><td>빈칸</td></tr>
+    </tbody>
+  </table>
+  <div class="note tip"><b class="h">알아 두세요</b>
+  ① 입력값은 프로그램을 끄면 사라집니다. 설정처럼 저장되지 않습니다.
+  ② 시트 이름은 엑셀 규칙에 따라 31자까지만 쓰이고, <code>: \ / ? * [ ]</code> 는 <code>_</code> 로 바뀝니다.
+  ③ 여러 파일을 변환할 때의 프로젝트명 규칙은 6쪽을 참고하세요.</div>
+  <div class="foot"><span></span><span class="n">7</span><span>BOM2Excel 사용 설명서</span></div>
+</section>
+
+<!-- ============ 05 .BOM 파일 형식 ============ -->
+<section class="page">
+  <div class="chead"><div class="tile">05</div><div><h2>.BOM 파일 형식</h2><div class="sub">BOM2Excel이 읽을 수 있는 파일의 모양</div></div></div>
+  <p>설계 도구가 내보내는 <b>탭(Tab)으로 칸을 나눈 텍스트 파일</b>을 읽습니다. 확장자는 <code>.BOM</code>, <code>.txt</code>, <code>.tsv</code> 모두 괜찮습니다. 아래는 예제 파일(<code>example.BOM</code>)의 일부입니다.</p>
+<pre><span class="c">INDEX HISTORY  Revised: Tuesday, March 5, 2024</span>
+<span class="c">Bill Of Materials    March 5,2024    14:30:00    Page1</span>
+
+<span class="h">Item  Quantity  Reference           Part                Tol  Size  Voltage  Footprint\Value</span>
+<span class="c">______________________________________________________________</span>
+1     6         C1,C2,C3,C4,C5,C6   10uF_16V_2012            2012  16V      c2012
+2     3         C7,C8,C9            0.1uF_16V_1005           1005  16V      c1005
+3     1         C10                 <span class="nc">18pF_1005 NC        </span>     1005           c1005
+4     20        R1,R2,R3,...,R20    0_1005                   1005           r1005</pre>
+
+  <h3>읽는 규칙</h3>
+  <table>
+    <thead><tr><th style="width:24%">항목</th><th>규칙</th></tr></thead>
+    <tbody>
+      <tr><td class="k">헤더 행</td><td><code>Item</code>, <code>Quantity</code>, <code>Reference</code>, <code>Part</code> 네 칸이 모두 있는 첫 줄을 표의 머리글로 봅니다. 대소문자는 구분하지 않습니다.</td></tr>
+      <tr><td class="k">읽는 칸</td><td>Item → <b>No</b>, Quantity → <b>Qty</b>, Reference → <b>Location</b>, Part → <b>Description</b>. 그 밖의 칸(Tol, Size, Voltage 등)은 엑셀에 넣지 않습니다.</td></tr>
+      <tr><td class="k">무시하는 줄</td><td>빈 줄, <code>____</code> 구분선, 페이지마다 반복되는 머리글(<code>Bill Of Materials … PageN</code>과 헤더 행), 그리고 Item·Quantity가 숫자가 아닌 줄</td></tr>
+      <tr><td class="k">작성일자</td><td>머리글의 <code>March 5,2024</code> 같은 <b>영문 월 이름 날짜</b>를 찾아 문서정보의 작성일자 기본값으로 씁니다.</td></tr>
+      <tr><td class="k">같은 Reference</td><td>같은 위치가 두 줄에 나와도(대체 부품 등) 합치지 않고 <b>모두 그대로</b> 옮깁니다.</td></tr>
+      <tr><td class="k">글자 인코딩</td><td>UTF-8로 먼저 읽고, 실패하면 한글 Windows의 CP949로 읽습니다.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>미삽(NC) 판별</h3>
+  <p>Part 이름에 <b>NC가 따로 떨어진 낱말</b>로 들어 있으면 미삽(실장하지 않는) 부품으로 봅니다. 대소문자는 구분하지 않습니다.</p>
+  <table>
+    <thead><tr><th style="width:44%">Part 이름</th><th>판정</th></tr></thead>
+    <tbody>
+      <tr><td><code>18pF_1005 / NC</code> · <code>1K_1005_NC</code> · <code>10K 1005 nc</code></td><td><span class="tag amber">NC로 판정</span> — 노란색 행</td></tr>
+      <tr><td><code>NCP1234</code> · <code>SYNC_OUT</code> (영문·숫자에 붙어 있음)</td><td><span class="tag gray">NC 아님</span></td></tr>
+    </tbody>
+  </table>
+  <div class="foot"><span></span><span class="n">8</span><span>BOM2Excel 사용 설명서</span></div>
+</section>
+
+<!-- ============ 06 엑셀 결과 보기 ============ -->
+<section class="page">
+  <div class="chead"><div class="tile">06</div><div><h2>엑셀 결과 보기</h2><div class="sub">만들어지는 표의 구성</div></div></div>
+  <figure>
+    <div class="xl">
+      <div class="tab"><span>EXAMPLE-BOARD_BOM</span></div>
+      <div class="info">PROJECT NAME :   EXAMPLE-BOARD
+문서제목                       Main controller BOM
+작성일자                       2024-03-05
+작성인                          Hardware Team
+BOARD FAB REVISION      REV 1.0
+DOCUMENT REVISION      REV 1.0</div>
+      <div class="sec">SMD, DIP</div>
+      <table>
+        <colgroup><col style="width:6%"><col style="width:36%"><col style="width:14%"><col style="width:6%"><col style="width:38%"></colgroup>
+        <thead><tr><th>No</th><th>Description</th><th>Vendor</th><th>Qty</th><th>Location</th></tr></thead>
+        <tbody>
+          <tr><td class="b">1</td><td>10uF_16V_2012</td><td class="c"></td><td class="c">6</td><td>C1,C2,C3,C4,C5,C6</td></tr>
+          <tr><td class="b">2</td><td>0.1uF_16V_1005</td><td class="c"></td><td class="c">3</td><td>C7,C8,C9</td></tr>
+          <tr class="nc"><td class="b">3</td><td>18pF_1005 / NC</td><td class="c"></td><td class="c">1</td><td>C10</td></tr>
+          <tr><td class="b">4</td><td>0_1005</td><td class="c"></td><td class="c">20</td><td>R1,R2,R3,R4,R5,R6,R7,R8,R9,R10,<br>R11,R12,R13,R14,R15,R16,R17,R18,<br>R19,R20</td></tr>
+          <tr class="nc"><td class="b">5</td><td>10K_1005 / NC</td><td class="c"></td><td class="c">2</td><td>R21,R22</td></tr>
+          <tr class="nc"><td class="b">6</td><td>1K_1005_NC</td><td class="c"></td><td class="c">1</td><td>R23</td></tr>
+          <tr><td class="b">8</td><td>EXAMPLE-PMIC-QFN68</td><td class="c"></td><td class="c">1</td><td>U1</td></tr>
+        </tbody>
+      </table>
+      <div class="foot-note">*** NC는 미삽파트입니다</div>
+    </div>
+    <figcaption>그림 6-1. 결과 엑셀의 모양 (Remark 열과 일부 행은 생략, 그림은 결과를 재현한 것)</figcaption>
+  </figure>
+
+  <h3>열 구성</h3>
+  <table>
+    <thead><tr><th style="width:19%">열</th><th style="width:26%">채워지는 값</th><th>설명</th></tr></thead>
+    <tbody>
+      <tr><td class="k">No</td><td>.BOM의 Item</td><td>설정에서 <span class="ui">No를 1부터 다시 매기기</span>를 켜면 1, 2, 3 … 으로 새로 매깁니다.</td></tr>
+      <tr><td class="k">Description</td><td>.BOM의 Part</td><td>부품 이름을 그대로 옮깁니다.</td></tr>
+      <tr><td class="k">Vendor</td><td>(빈칸)</td><td>.BOM에 정보가 없어 비워 둡니다. 엑셀에서 직접 입력하세요.</td></tr>
+      <tr><td class="k">Qty</td><td>.BOM의 Quantity</td><td>숫자 칸으로 들어가므로 합계를 낼 수 있습니다.</td></tr>
+      <tr><td class="k">Location</td><td>.BOM의 Reference</td><td>콤마 기준으로 한 줄에 최대 32자가 되게 줄바꿈하고, 줄 수만큼 행 높이를 늘립니다.</td></tr>
+      <tr><td class="k">Remark</td><td>(빈칸)</td><td>메모를 적을 수 있는 빈 열입니다.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>서식과 인쇄</h3>
+  <ul>
+    <li><b>NC 행</b>은 A~F열 전체가 <span style="background:#ffff00;padding:0 1.5mm;font-weight:700">노란색</span>이고, 표 아래에 <span style="color:#e00000;font-weight:700">*** NC는 미삽파트입니다</span> 문구가 붙습니다. NC 행이 없으면 문구도 없습니다.</li>
+    <li>글꼴은 <b>맑은 고딕 11pt</b>, 모든 칸에 얇은 테두리. 인쇄는 <b>세로, 가로 1쪽 맞춤</b>(인쇄 영역은 표 전체), 화면 배율은 85%입니다.</li>
+  </ul>
+  <div class="foot"><span></span><span class="n">9</span><span>BOM2Excel 사용 설명서</span></div>
+</section>
+
+<!-- ============ 07 설정 ============ -->
+<section class="page">
+  <div class="chead"><div class="tile">07</div><div><h2>설정</h2><div class="sub">사이드바 아래쪽의 설정 메뉴</div></div></div>
+  <p>설정을 바꾸면 <b>즉시 저장</b>되고 다음에 켤 때도 유지됩니다. 따로 저장 단추를 누를 필요가 없습니다.</p>
+  <figure>
+    <div class="shot" style="width:74%;margin:0 auto">
+      <img src="images/04-settings.png" alt="">
+      <span class="pin" style="left:36.2%;top:23.1%">1</span>
+      <span class="pin" style="left:13.2%;top:36%">2</span>
+      <span class="pin" style="left:64%;top:54.2%">3</span>
+      <span class="pin" style="left:13.2%;top:60.7%">4</span>
+      <span class="pin" style="left:36.4%;top:79%">5</span>
+      <span class="pin" style="left:13.2%;top:85.8%">6</span>
+    </div>
+    <figcaption>그림 7-1. 설정 화면</figcaption>
+  </figure>
+  <table>
+    <thead><tr><th style="width:9%">번호</th><th style="width:23%">항목</th><th>설명</th><th style="width:17%">기본값</th></tr></thead>
+    <tbody>
+      <tr><td class="k">1</td><td class="k">테마</td><td><b>시스템 설정 따라가기 / 라이트 / 다크</b> 중에서 고릅니다. 상단 바의 달·해 아이콘과 같은 설정입니다.</td><td>시스템</td></tr>
+      <tr><td class="k">2</td><td class="k">저장 위치</td><td><b>원본 파일과 같은 폴더</b> 또는 <b>지정한 폴더</b>를 고릅니다.</td><td>원본과 같은 폴더</td></tr>
+      <tr><td class="k">3</td><td class="k">찾아보기…</td><td>지정한 폴더를 고를 때 사용합니다. <span class="ui">지정한 폴더</span>를 선택했을 때만 활성화됩니다.</td><td>—</td></tr>
+      <tr><td class="k">4</td><td class="k">결과 파일 위치 열기</td><td>변환 후 탐색기를 열어 마지막 결과 파일을 선택해 보여 줍니다.</td><td>켜짐</td></tr>
+      <tr><td class="k">5</td><td class="k">섹션 라벨</td><td>엑셀 표 위의 파란 라벨 글자입니다. 입력칸을 벗어나면 저장됩니다. 비우면 <code>SMD, DIP</code> 가 쓰입니다.</td><td><code>SMD, DIP</code></td></tr>
+      <tr><td class="k">6</td><td class="k">No 다시 매기기</td><td>끄면 .BOM의 Item 번호를 그대로, 켜면 1부터 다시 매깁니다.</td><td>꺼짐</td></tr>
+    </tbody>
+  </table>
+  <div class="note tip"><b class="h">설정을 처음 상태로</b> 프로그램을 끈 뒤 <code>%APPDATA%\BOM2Excel\settings.json</code> 파일을 지우면 모든 설정이 기본값으로 돌아갑니다.</div>
+  <div class="foot"><span></span><span class="n">10</span><span>BOM2Excel 사용 설명서</span></div>
+</section>
+
+<!-- ============ 08 테마와 정보 ============ -->
+<section class="page">
+  <div class="chead"><div class="tile">08</div><div><h2>테마와 프로그램 정보</h2><div class="sub">화면 색을 바꾸고, 버전을 확인하고, 제거하기</div></div></div>
+
+  <h3 style="margin-top:2mm">라이트 · 다크 테마</h3>
+  <p>상단 바 오른쪽 끝의 <b>달(☾) / 해(☀) 아이콘</b>을 누르면 곧바로 바뀝니다. 설정에서 <span class="ui">시스템 설정 따라가기</span>를 고르면 Windows의 앱 모드(밝게/어둡게)를 따라갑니다.</p>
+  <div class="two">
+    <figure style="margin:0"><div class="shot"><img src="images/02-convert-done.png" alt=""></div><figcaption>그림 8-1. 라이트</figcaption></figure>
+    <figure style="margin:0"><div class="shot"><img src="images/06-dark-convert-done.png" alt=""></div><figcaption>그림 8-2. 다크</figcaption></figure>
+  </div>
+
+  <h3>정보 화면</h3>
+  <div class="two" style="grid-template-columns: 1.1fr 1fr; align-items: start">
+    <figure style="margin:0"><div class="shot"><img src="images/05-about.png" alt=""></div><figcaption>그림 8-3. 정보 화면</figcaption></figure>
+    <div>
+      <p>사이드바의 <span class="ui">정보</span>에서 다음을 볼 수 있습니다.</p>
+      <ul style="margin:0;padding-left:4.5mm">
+        <li><b>버전</b> — 문의하거나 문제를 알릴 때 함께 알려 주세요.</li>
+        <li><b>사용 방법</b> 요약</li>
+        <li><b>기술 정보</b>와 <b>설정 파일의 위치</b></li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>프로그램 제거</h3>
+  <table>
+    <thead><tr><th style="width:24%">항목</th><th>방법</th></tr></thead>
+    <tbody>
+      <tr><td class="k">제거하기</td><td>Windows <b>설정 → 앱 → 설치된 앱</b>에서 <b>BOM2Excel</b>을 찾아 제거합니다.</td></tr>
+      <tr><td class="k">남는 것</td><td>제거해도 설정 파일(<code>%APPDATA%\BOM2Excel</code>)과 이미 만든 엑셀 파일은 지워지지 않습니다. 완전히 지우려면 폴더를 직접 삭제하세요.</td></tr>
+      <tr><td class="k">업데이트</td><td>새 버전의 설치 파일을 실행하면 기존 설치 위에 덮어 설치되며 설정은 유지됩니다.</td></tr>
+    </tbody>
+  </table>
+  <div class="foot"><span></span><span class="n">11</span><span>BOM2Excel 사용 설명서</span></div>
+</section>
+
+<!-- ============ 09 문제 해결 ============ -->
+<section class="page">
+  <div class="chead"><div class="tile">09</div><div><h2>문제 해결과 자주 묻는 질문</h2><div class="sub">막혔을 때 먼저 확인할 것</div></div></div>
+
+  <h3 style="margin-top:2mm">오류 메시지</h3>
+  <table>
+    <thead><tr><th style="width:30%">증상 · 메시지</th><th style="width:30%">원인</th><th>해결</th></tr></thead>
+    <tbody>
+      <tr><td>상태 <span class="tag red">실패</span><br><span class="muted">BOM 헤더 행(Item / Quantity / Reference / Part)을 찾을 수 없습니다.</span></td><td>파일에 Item, Quantity, Reference, Part 칸이 있는 머리글 줄이 없습니다.</td><td>설계 도구에서 BOM <b>리포트</b>(.BOM)로 다시 내보내고, 열었을 때 위 네 칸이 한 줄에 있는지 확인하세요. 8쪽 참고.</td></tr>
+      <tr><td>상태 <span class="tag red">실패</span><br><span class="muted">…다른 프로세스가 파일을 사용 중…</span></td><td>같은 이름의 <code>.xlsx</code>가 Excel에서 열려 있습니다.</td><td>Excel에서 그 파일을 닫고 다시 변환하세요.</td></tr>
+      <tr><td><span class="tag green">완료</span>인데 행 수가 적음</td><td>Item이나 Quantity가 숫자가 아닌 줄은 건너뜁니다.</td><td>원본 .BOM에서 해당 줄의 첫 두 칸이 숫자인지 확인하세요.</td></tr>
+      <tr><td>한글이 깨져 보임</td><td>UTF-8, CP949 이외의 인코딩(예: UTF-16)입니다.</td><td>메모장 등에서 <b>UTF-8</b>로 다시 저장한 뒤 변환하세요.</td></tr>
+      <tr><td>작성일자가 비어 있음</td><td>.BOM 머리글에 <code>March 5,2024</code> 같은 영문 날짜가 없습니다.</td><td><span class="ui">문서정보</span>에서 작성일자를 직접 입력하세요.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>설치 · 실행 문제</h3>
+  <table>
+    <thead><tr><th style="width:30%">증상</th><th>해결</th></tr></thead>
+    <tbody>
+      <tr><td>설치 파일을 열 때 <b>“Windows의 PC 보호”</b> 화면이 나옴</td><td>설치 파일에 디지털 서명이 없어서 나오는 경고입니다. 출처를 확인한 뒤 <b>추가 정보 → 실행</b>을 누르세요.</td></tr>
+      <tr><td>파일을 끌어다 놓아도 반응이 없음</td><td>BOM2Excel이 <b>관리자 권한</b>으로 실행 중이면 일반 탐색기에서 끌어다 놓을 수 없습니다. 일반 권한으로 다시 실행하거나 <span class="ui">파일 선택…</span>을 사용하세요.</td></tr>
+      <tr><td>프로그램이 켜지지 않음</td><td>설정 파일이 손상됐을 수 있습니다. <code>%APPDATA%\BOM2Excel\settings.json</code> 을 지우고 다시 실행하세요.</td></tr>
+    </tbody>
+  </table>
+  <div class="foot"><span></span><span class="n">12</span><span>BOM2Excel 사용 설명서</span></div>
+</section>
+
+<!-- ============ 10 FAQ + 부록 ============ -->
+<section class="page">
+  <h3 style="margin-top:0">자주 묻는 질문</h3>
+  <div class="qa"><div class="q">Excel이 없는 컴퓨터에서도 되나요?</div><div class="a">네. 변환은 프로그램이 직접 .xlsx를 만들기 때문에 Excel이 필요 없습니다. 결과를 보려면 .xlsx를 열 수 있는 프로그램이 필요합니다.</div></div>
+  <div class="qa"><div class="q">Vendor, Remark 열이 비어 있어요.</div><div class="a">.BOM 파일에 해당 정보가 없기 때문입니다. 엑셀에서 직접 입력하세요. 이후 버전에서 자동 채우기를 검토 중입니다.</div></div>
+  <div class="qa"><div class="q">NC가 아닌 행이 노란색이에요. / NC인데 노란색이 아니에요.</div><div class="a">Part 이름에 NC가 <b>낱말로 따로</b> 들어 있는지로 판단합니다 (8쪽). 예를 들어 <code>-NC-</code> 처럼 앞뒤가 기호인 이름은 NC로 판정되고, <code>NCP1234</code> 는 아닙니다. 원본의 Part 이름을 확인하세요.</div></div>
+  <div class="qa"><div class="q">같은 부품을 하나로 합쳐 줄 수 있나요?</div><div class="a">현재는 .BOM의 줄을 <b>그대로</b> 옮깁니다. 같은 부품 합치기는 앞으로 추가할 계획입니다.</div></div>
+  <div class="qa"><div class="q">변환해도 원본 .BOM 파일이 바뀌나요?</div><div class="a">아니요. 원본은 읽기만 하고 수정하지 않습니다.</div></div>
+  <div class="qa"><div class="q">회사 양식(템플릿)에 맞출 수 있나요?</div><div class="a">현재 양식은 고정입니다. 결과 엑셀을 열어 복사해 쓰거나, 필요한 양식을 개발 저장소에 이슈로 남겨 주세요.</div></div>
+
+  <div class="chead" style="margin-top:8mm"><div class="tile">10</div><div><h2>부록</h2><div class="sub">파일·폴더 위치, 용어, 라이선스</div></div></div>
+  <table>
+    <thead><tr><th style="width:24%">무엇</th><th>위치</th></tr></thead>
+    <tbody>
+      <tr><td class="k">프로그램</td><td><code>%LOCALAPPDATA%\Programs\BOM2Excel\BOM2Excel.exe</code></td></tr>
+      <tr><td class="k">설정 파일</td><td><code>%APPDATA%\BOM2Excel\settings.json</code></td></tr>
+      <tr><td class="k">변환 결과</td><td>원본과 같은 폴더(또는 설정에서 지정한 폴더)의 <code>&lt;원본이름&gt;.xlsx</code></td></tr>
+    </tbody>
+  </table>
+  <table>
+    <thead><tr><th style="width:24%">용어</th><th>뜻</th></tr></thead>
+    <tbody>
+      <tr><td class="k">BOM</td><td>Bill Of Materials — 제품에 들어가는 부품 목록</td></tr>
+      <tr><td class="k">Reference / Location</td><td>회로도·기판에서 부품의 위치 번호 (R1, C10, U3 …)</td></tr>
+      <tr><td class="k">NC</td><td>Not Connected(미삽) — 기판에는 자리가 있지만 부품을 실장하지 않는 것</td></tr>
+      <tr><td class="k">Part</td><td>부품 이름 또는 규격 (예: 0.1uF_16V_1005)</td></tr>
+    </tbody>
+  </table>
+  <p class="muted" style="font-size:8.4pt">BOM2Excel은 <b>MIT 라이선스</b>로 배포되는 오픈소스입니다. 사용한 서드파티 구성요소(Avalonia, ClosedXML, Phosphor Icons 등)의 고지는 프로젝트의 <code>THIRD_PARTY_NOTICES.md</code> 를 참고하세요. 변환 결과는 반드시 원본 BOM과 대조해 확인하시기 바랍니다.</p>
+  <div class="foot"><span></span><span class="n">13</span><span>BOM2Excel 사용 설명서</span></div>
+</section>
+
+</body>
+</html>

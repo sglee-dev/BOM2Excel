@@ -1,0 +1,13 @@
+bin/
+obj/
+artifacts/
+.vs/
+*.user
+
+# 실제 프로젝트 데이터(기밀 가능) - 공개 저장소에 올리지 않는다
+samples/private/
+# 내부 작업 메모
+PLAN.md
+
+# 빌드 산출물(설명서 PDF는 포함, 임시 파일은 제외)
+*.tmp

@@ -1,0 +1,101 @@
+# BOM2Excel
+
+하드웨어 설계 도구가 내보낸 **`.BOM` 파일을 보기 좋은 엑셀(`.xlsx`) 문서로 변환**하는 Windows 전용 데스크톱 프로그램입니다.
+파일을 끌어다 놓기만 하면 됩니다. Microsoft Excel 이 설치되어 있지 않아도 동작합니다.
+
+- 드래그&드롭 / 여러 파일 일괄 변환
+- 미삽(NC) 부품 자동 감지 → 노란색 강조 + 하단 안내 문구
+- 긴 Reference(Location) 목록 자동 줄바꿈
+- 문서 상단 정보 블록(프로젝트명, 작성일자, 작성인, 리비전) 입력
+- 라이트 / 다크 / 시스템 테마
+- 설치 없이 실행되는 단일 exe(.NET 런타임 포함) 및 Inno Setup 설치 파일
+
+> 화면 캡처는 `docs/images/` 에 추가해 이 위치에 넣으세요.
+
+## 설치
+
+[Releases](../../releases) 에서 `BOM2Excel-Setup-<버전>.exe` 를 내려받아 실행합니다.
+
+- 기본은 **사용자 단위 설치**입니다. (관리자 권한 불필요, `%LOCALAPPDATA%\Programs\BOM2Excel`)
+- Windows 10 / 11 (x64) 에서 동작합니다. .NET 을 따로 설치할 필요가 없습니다.
+- 제거는 Windows **설정 → 앱 → 설치된 앱** 에서 합니다.
+
+## 사용 방법
+
+1. **변환** 화면에 `.BOM` 파일을 끌어다 놓거나 **파일 선택…** 을 누릅니다.
+2. 필요하면 **문서정보** 에서 프로젝트명, 작성일자, 작성인, 리비전을 입력합니다.
+   - 작성일자를 비워 두면 `.BOM` 헤더의 날짜를 사용합니다.
+   - 프로젝트명을 비워 두면 파일 이름을 사용합니다. (여러 파일을 한 번에 변환하면 항상 각 파일 이름)
+3. **엑셀로 변환** 을 누르면 `.xlsx` 가 생성됩니다. 기본 저장 위치는 원본 파일과 같은 폴더입니다.
+
+**설정** 화면에서 테마, 저장 폴더, 변환 후 폴더 열기, 섹션 라벨(`SMD, DIP` 등), No 다시 매기기를 바꿀 수 있습니다.
+설정은 `%APPDATA%\BOM2Excel\settings.json` 에 저장됩니다.
+
+화면 설명과 문제 해결은 **[사용 설명서 (PDF)](docs/BOM2Excel-사용설명서.pdf)** 를 참고하세요.
+
+## 입력 · 출력 형식
+
+입력은 탭으로 구분된 `.BOM` 텍스트 리포트이고, 출력은 `No | Description | Vendor | Qty | Location | Remark` 6열 표입니다.
+자세한 규칙은 [docs/FORMAT.md](docs/FORMAT.md) 를 참고하세요. 예제는 [samples/example.BOM](samples/example.BOM) 입니다.
+
+| 엑셀 열 | `.BOM` 소스 |
+|---|---|
+| No | `Item` (설정에서 1부터 재번호 가능) |
+| Description | `Part` |
+| Vendor, Remark | (`.BOM` 에 없음 — 빈칸) |
+| Qty | `Quantity` |
+| Location | `Reference` |
+
+## 소스에서 빌드
+
+필요한 것: Windows, [.NET SDK 8](https://dotnet.microsoft.com/download), (설치 파일을 만들 때만) [Inno Setup 6](https://jrsoftware.org/isinfo.php)
+
+```powershell
+dotnet test tests\BOM2Excel.Tests          # 테스트
+dotnet run --project src\BOM2Excel.App     # 실행
+.\scripts\build.ps1                        # 테스트 + 단일 exe 게시
+.\scripts\make-installer.ps1               # 설치 파일 생성
+```
+
+버전은 [`Directory.Build.props`](Directory.Build.props) 의 `<Version>` 한 곳에서 관리합니다.
+빌드·설치 파일·아이콘 규칙은 [docs/BUILD.md](docs/BUILD.md) 에 있습니다.
+
+## 프로젝트 구조
+
+```
+src/BOM2Excel.Core/   .BOM 파서, 모델, 엑셀 작성 (UI 비의존)
+src/BOM2Excel.App/    Avalonia UI (사이드바, 드롭존, 설정 …)
+tests/                xUnit 테스트
+samples/              공개용 예제 .BOM
+scripts/              build.ps1, make-installer.ps1
+installer/            Inno Setup 스크립트
+tools/IconGen/        앱 아이콘(.ico) 생성기
+docs/                 BUILD, ARCHITECTURE, FORMAT
+```
+
+설계 설명은 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) 를 참고하세요.
+
+## 기술 스택
+
+C# · .NET 8 · [Avalonia UI](https://avaloniaui.net) · [ClosedXML](https://github.com/ClosedXML/ClosedXML) · [Phosphor Icons](https://phosphoricons.com) · Inno Setup · xUnit
+
+## 로드맵
+
+- [ ] CSV / KiCad XML 등 다른 입력 형식
+- [ ] Vendor 자동 채우기 규칙
+- [ ] 같은 부품 합치기(그룹핑) 옵션
+- [ ] 두 BOM 비교(diff)
+- [ ] 한국어 설치 마법사
+
+## 기여
+
+[CONTRIBUTING.md](CONTRIBUTING.md) 를 참고하세요. 이슈와 풀 리퀘스트를 환영합니다.
+
+## 라이선스
+
+[MIT License](LICENSE) 로 배포됩니다.
+사용한 서드파티 구성요소의 라이선스는 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) 에 있습니다.
+
+## 면책
+
+변환 결과는 반드시 원본 BOM 과 대조해 확인하세요. 이 소프트웨어는 어떠한 보증도 없이 "있는 그대로" 제공됩니다.

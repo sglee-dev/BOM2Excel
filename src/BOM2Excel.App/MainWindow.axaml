@@ -1,0 +1,246 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:BOM2Excel.App"
+        x:Class="BOM2Excel.App.MainWindow"
+        x:DataType="local:MainWindow"
+        Title="BOM2Excel"
+        Icon="avares://BOM2Excel/assets/app.ico"
+        Width="1000" Height="700" MinWidth="860" MinHeight="600"
+        Background="{DynamicResource BgBrush}"
+        FontFamily="Malgun Gothic, Segoe UI">
+
+  <Grid ColumnDefinitions="96,*">
+
+    <!-- ===== 사이드바 ===== -->
+    <Border Grid.Column="0" Background="{DynamicResource SidebarBrush}"
+            BorderBrush="{DynamicResource BorderSoftBrush}" BorderThickness="0,0,1,0">
+      <DockPanel Margin="10,16">
+        <StackPanel DockPanel.Dock="Bottom" Spacing="0">
+          <Button x:Name="NavSettings" Classes="nav">
+            <StackPanel Spacing="4">
+              <Border Classes="navicon"><local:PhIcon Classes="ico" Kind="sliders-horizontal"/></Border>
+              <TextBlock Classes="navlabel" Text="설정"/>
+            </StackPanel>
+          </Button>
+          <Button x:Name="NavAbout" Classes="nav">
+            <StackPanel Spacing="4">
+              <Border Classes="navicon"><local:PhIcon Classes="ico" Kind="info"/></Border>
+              <TextBlock Classes="navlabel" Text="정보"/>
+            </StackPanel>
+          </Button>
+        </StackPanel>
+
+        <StackPanel Spacing="0">
+          <!-- 로고 -->
+          <Border Width="48" Height="48" CornerRadius="14" Background="{StaticResource AccentGradient}"
+                  HorizontalAlignment="Center" Margin="0,0,0,18">
+            <local:PhIcon Foreground="White" Width="28" Height="28" Kind="swap" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+          </Border>
+          <Button x:Name="NavConvert" Classes="nav active">
+            <StackPanel Spacing="4">
+              <Border Classes="navicon"><local:PhIcon Classes="ico" Kind="swap"/></Border>
+              <TextBlock Classes="navlabel" Text="변환"/>
+            </StackPanel>
+          </Button>
+          <Button x:Name="NavDoc" Classes="nav">
+            <StackPanel Spacing="4">
+              <Border Classes="navicon"><local:PhIcon Classes="ico" Kind="file-text"/></Border>
+              <TextBlock Classes="navlabel" Text="문서정보"/>
+            </StackPanel>
+          </Button>
+        </StackPanel>
+      </DockPanel>
+    </Border>
+
+    <!-- ===== 본문 ===== -->
+    <Grid Grid.Column="1" RowDefinitions="64,*">
+
+      <!-- 상단 바 -->
+      <Border Grid.Row="0" Background="{DynamicResource TopBarBrush}"
+              BorderBrush="{DynamicResource BorderSoftBrush}" BorderThickness="0,0,0,1">
+        <Grid ColumnDefinitions="*,Auto" Margin="28,0,16,0">
+          <TextBlock x:Name="PageTitle" Classes="h1" Text="BOM 변환" VerticalAlignment="Center"/>
+          <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="4" VerticalAlignment="Center">
+            <Button x:Name="ThemeButton" Classes="iconbtn" ToolTip.Tip="라이트 / 다크 전환">
+              <local:PhIcon x:Name="ThemeIcon" Classes="ico" Kind="moon"/>
+            </Button>
+          </StackPanel>
+        </Grid>
+      </Border>
+
+      <!-- 페이지들 -->
+      <Grid Grid.Row="1">
+
+        <!-- ① 변환 -->
+        <ScrollViewer x:Name="PageConvert">
+          <StackPanel Margin="28,24" Spacing="18">
+
+            <!-- 드롭존 -->
+            <Border x:Name="DropZone" Classes="dz" Height="190" DragDrop.AllowDrop="True">
+              <Grid>
+                <Rectangle Classes="dzr" RadiusX="20" RadiusY="20" StrokeThickness="2"
+                           StrokeDashArray="6,5" IsHitTestVisible="False"/>
+                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="8" IsHitTestVisible="False">
+                  <Border Width="56" Height="56" CornerRadius="28" Background="{DynamicResource SurfaceBrush}"
+                          HorizontalAlignment="Center">
+                    <local:PhIcon Classes="ico" Width="30" Height="30" Kind="upload-simple"/>
+                  </Border>
+                  <TextBlock Classes="h2" Text=".BOM 파일을 여기에 끌어다 놓으세요" HorizontalAlignment="Center"/>
+                  <TextBlock Classes="muted" Text="여러 파일을 한 번에 놓을 수 있습니다 · .bom .txt .tsv" HorizontalAlignment="Center"/>
+                </StackPanel>
+              </Grid>
+            </Border>
+
+            <!-- 버튼 줄 -->
+            <Grid ColumnDefinitions="Auto,Auto,*,Auto">
+              <Button x:Name="BrowseButton" Classes="ghost" Content="파일 선택…"/>
+              <Button x:Name="ClearButton" Grid.Column="1" Classes="ghost" Content="목록 지우기" Margin="8,0,0,0"/>
+              <Button x:Name="ConvertButton" Grid.Column="3" Classes="primary" Content="엑셀로 변환"/>
+            </Grid>
+
+            <!-- 파일 목록 -->
+            <Border Classes="card" Padding="8">
+              <Grid>
+                <TextBlock x:Name="EmptyText" Classes="muted" Text="추가된 파일이 없습니다."
+                           HorizontalAlignment="Center" Margin="0,28"/>
+                <ItemsControl x:Name="FileList">
+                  <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="local:FileEntry">
+                      <Border Padding="12,10" CornerRadius="10" Margin="0,2">
+                        <Grid ColumnDefinitions="*,Auto,Auto">
+                          <StackPanel>
+                            <TextBlock Text="{Binding Name}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+                            <TextBlock Classes="muted" FontSize="12" Text="{Binding Dir}" TextTrimming="CharacterEllipsis"/>
+                          </StackPanel>
+                          <TextBlock Grid.Column="1" Text="{Binding Status}" Foreground="{Binding StatusBrush}"
+                                     VerticalAlignment="Center" Margin="12,0" FontWeight="SemiBold"/>
+                          <Button Grid.Column="2" Classes="iconbtn" Width="32" Height="32" Tag="{Binding}"
+                                  Click="OnRemoveClick" ToolTip.Tip="목록에서 제거">
+                            <local:PhIcon Classes="ico" Width="16" Height="16" Kind="x"/>
+                          </Button>
+                        </Grid>
+                      </Border>
+                    </DataTemplate>
+                  </ItemsControl.ItemTemplate>
+                </ItemsControl>
+              </Grid>
+            </Border>
+
+            <TextBlock x:Name="StatusText" Classes="muted" TextWrapping="Wrap" Text="대기 중"/>
+          </StackPanel>
+        </ScrollViewer>
+
+        <!-- ② 문서정보 -->
+        <ScrollViewer x:Name="PageDoc" IsVisible="False">
+          <StackPanel Margin="28,24" Spacing="18" MaxWidth="720" HorizontalAlignment="Left">
+            <TextBlock Classes="muted" TextWrapping="Wrap"
+                       Text="엑셀 상단 정보 블록에 들어갈 내용입니다. 비워 두면 해당 줄은 빈칸으로 출력됩니다."/>
+            <Border Classes="card">
+              <Grid ColumnDefinitions="180,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto">
+                <Grid.Styles>
+                  <Style Selector="TextBox"><Setter Property="Margin" Value="0,5"/></Style>
+                  <Style Selector="TextBlock"><Setter Property="VerticalAlignment" Value="Center"/></Style>
+                </Grid.Styles>
+                <TextBlock Grid.Row="0" Text="PROJECT NAME"/>
+                <TextBox Grid.Row="0" Grid.Column="1" x:Name="ProjectName" Watermark="비우면 파일 이름 사용"/>
+                <TextBlock Grid.Row="1" Text="문서제목"/>
+                <TextBox Grid.Row="1" Grid.Column="1" x:Name="DocTitle"/>
+                <TextBlock Grid.Row="2" Text="작성일자"/>
+                <TextBox Grid.Row="2" Grid.Column="1" x:Name="DateText" Watermark="비우면 BOM 안의 날짜 사용"/>
+                <TextBlock Grid.Row="3" Text="작성인"/>
+                <TextBox Grid.Row="3" Grid.Column="1" x:Name="Author"/>
+                <TextBlock Grid.Row="4" Text="BOARD FAB REVISION"/>
+                <TextBox Grid.Row="4" Grid.Column="1" x:Name="FabRev"/>
+                <TextBlock Grid.Row="5" Text="DOCUMENT REVISION"/>
+                <TextBox Grid.Row="5" Grid.Column="1" x:Name="DocRev"/>
+              </Grid>
+            </Border>
+          </StackPanel>
+        </ScrollViewer>
+
+        <!-- ③ 설정 -->
+        <ScrollViewer x:Name="PageSettings" IsVisible="False">
+          <StackPanel Margin="28,24" Spacing="18" MaxWidth="720" HorizontalAlignment="Left">
+
+            <Border Classes="card">
+              <StackPanel Spacing="10">
+                <TextBlock Classes="h2" Text="화면"/>
+                <Grid ColumnDefinitions="180,220">
+                  <TextBlock Text="테마" VerticalAlignment="Center"/>
+                  <ComboBox Grid.Column="1" x:Name="ThemeCombo" HorizontalAlignment="Stretch" SelectedIndex="0">
+                    <ComboBoxItem Content="시스템 설정 따라가기"/>
+                    <ComboBoxItem Content="라이트"/>
+                    <ComboBoxItem Content="다크"/>
+                  </ComboBox>
+                </Grid>
+              </StackPanel>
+            </Border>
+
+            <Border Classes="card">
+              <StackPanel Spacing="10">
+                <TextBlock Classes="h2" Text="저장 위치"/>
+                <RadioButton x:Name="OutputSame" GroupName="out" Content="원본 파일과 같은 폴더" IsChecked="True"/>
+                <RadioButton x:Name="OutputCustom" GroupName="out" Content="지정한 폴더"/>
+                <Grid ColumnDefinitions="*,Auto" Margin="28,0,0,0">
+                  <TextBox x:Name="OutputFolderBox" IsReadOnly="True" Watermark="폴더를 선택하세요"/>
+                  <Button x:Name="BrowseFolderButton" Grid.Column="1" Classes="ghost" Content="찾아보기…" Margin="8,0,0,0"/>
+                </Grid>
+                <CheckBox x:Name="OpenAfterCheck" Content="변환 후 결과 파일 위치 열기"/>
+              </StackPanel>
+            </Border>
+
+            <Border Classes="card">
+              <StackPanel Spacing="10">
+                <TextBlock Classes="h2" Text="엑셀 출력"/>
+                <Grid ColumnDefinitions="180,*">
+                  <TextBlock Text="섹션 라벨" VerticalAlignment="Center"/>
+                  <TextBox Grid.Column="1" x:Name="SectionBox" MaxWidth="260" HorizontalAlignment="Left"/>
+                </Grid>
+                <CheckBox x:Name="RenumberCheck" Content="No를 1부터 다시 매기기 (끄면 .BOM의 Item 번호 사용)"/>
+              </StackPanel>
+            </Border>
+
+          </StackPanel>
+        </ScrollViewer>
+
+        <!-- ④ 정보 -->
+        <ScrollViewer x:Name="PageAbout" IsVisible="False">
+          <StackPanel Margin="28,24" Spacing="18" MaxWidth="720" HorizontalAlignment="Left">
+            <Border Classes="card">
+              <StackPanel Spacing="14">
+                <StackPanel Orientation="Horizontal" Spacing="16">
+                  <Border Width="64" Height="64" CornerRadius="18" Background="{StaticResource AccentGradient}">
+                    <local:PhIcon Foreground="White" Width="36" Height="36" Kind="swap" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                  </Border>
+                  <StackPanel VerticalAlignment="Center">
+                    <TextBlock Classes="h1" Text="BOM2Excel"/>
+                    <TextBlock x:Name="VersionText" Classes="muted" Text="버전"/>
+                  </StackPanel>
+                </StackPanel>
+                <TextBlock TextWrapping="Wrap"
+                           Text="하드웨어 설계 도구가 내보낸 .BOM 파일을 보기 좋은 엑셀(.xlsx) 문서로 변환합니다. 미삽(NC) 부품은 노란색으로 표시하고, Location은 자동으로 줄바꿈합니다."/>
+              </StackPanel>
+            </Border>
+
+            <Border Classes="card">
+              <StackPanel Spacing="8">
+                <TextBlock Classes="h2" Text="사용 방법"/>
+                <TextBlock TextWrapping="Wrap" Classes="muted"
+                           Text="1. 변환 화면에 .BOM 파일을 끌어다 놓거나 [파일 선택]을 누릅니다.&#10;2. 필요하면 [문서정보]에서 프로젝트명, 리비전 등을 입력합니다.&#10;3. [엑셀로 변환]을 누르면 .xlsx가 생성됩니다."/>
+              </StackPanel>
+            </Border>
+
+            <Border Classes="card">
+              <StackPanel Spacing="8">
+                <TextBlock Classes="h2" Text="기술 정보"/>
+                <TextBlock Classes="muted" Text="C# · .NET 8 · Avalonia UI · ClosedXML · Phosphor Icons (MIT)"/>
+                <TextBlock x:Name="SettingsPathText" Classes="muted" TextWrapping="Wrap"/>
+              </StackPanel>
+            </Border>
+          </StackPanel>
+        </ScrollViewer>
+
+      </Grid>
+    </Grid>
+  </Grid>
+</Window>
